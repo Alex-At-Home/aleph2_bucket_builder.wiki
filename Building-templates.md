@@ -32,8 +32,8 @@ Each template object has the following format:
 ```
 
 With the following fields:
-* `display_name`: TODO
-* `key`: TODO
+* `display_name`: The name of the template: displayed in the template list, and the default name given to elements of this type.
+* `key`: This name is assigned TODO
 * `categories`: TODO
 * `filters`: TODO
 * `expandable`: TODO
