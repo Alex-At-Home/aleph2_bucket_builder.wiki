@@ -8,7 +8,7 @@ The bucket builder allows users to build up Aleph2 buckets (and other complex JS
 
 This section describes the first step, where "power users" create the templates. It assumes that the builder has been configured within an HTML container (See TODO for details)
 
- # Template Format
+# Template Format
 
 Each template object has the following format:
 
@@ -21,7 +21,7 @@ Each template object has the following format:
    "filters": [ string ],
    "expandable": boolean,
 
-   "schema": {},
+   "schema": [ {} ],
    "form_info": string,
 
    "validation_function": { "$fn": string }, //(optional)
@@ -31,5 +31,19 @@ Each template object has the following format:
 }
 ```
 
+With the following fields:
+* `display_name`: TODO
+* `key`: TODO
+* `categories`: TODO
+* `filters`: TODO
+* `expandable`: TODO
+* `schema`: TODO
+* `form_info`: TODO
+* Builder functions (see below for format):
+   * `validation_function`: TODO
+   * `building_function`: TODO
+   * `post_validation_function`: TODO
+   * `post_building_function`: TODO
 
+TODO
 
