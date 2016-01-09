@@ -1,0 +1,12 @@
+# Overview
+
+The bucket builder allows users to build up Aleph2 buckets (and other complex JSON objects) with the following steps:
+* "Power users" create templates that define:
+   * A layout of various input elements (text/code fields, dropdowns, checkboxes)
+   * JS functions that describe how to build up the JSON object from the  
+* Other users can build actual buckets by creating a tree-like pipeline of these elements 
+
+This section describes the first step, where "power users" create the templates. It assumes that the builder has been configured within an HTML container (See TODO for details)
+
+ 
+
