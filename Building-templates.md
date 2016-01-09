@@ -15,9 +15,9 @@ Each template object has the following format:
 ```
 {
    "display_name": string,
+   "categories": [ string ],
 
    "key": string,
-   "categories": [ string ],
    "filters": [ string ],
    "expandable": boolean,
 
@@ -33,8 +33,8 @@ Each template object has the following format:
 
 With the following fields:
 * `display_name`: The name of the template: displayed in the template list, and the default name given to elements of this type.
-* `key`: Cards can be nested hierarchically within other cards, like folders/directories. The `key` field is the equivalent of the folder name, so for example if you have a `{ key: "B" }` card inside a `{ key: "A" }` card, then the "path" would be "A/B". This is then compared against the `filters` field as described below to decide which templates to show. 
 * `categories`: TODO
+* `key`: Cards can be nested hierarchically within other cards, like folders/directories. The `key` field is the equivalent of the folder name, so for example if you have a `{ key: "B" }` card inside a `{ key: "A" }` card, then the "path" would be `"A/B"`. This is then compared against the `filters` field as described below to decide which templates to show. 
 * `filters`: TODO
 * `expandable`: TODO
 * `schema`: TODO
