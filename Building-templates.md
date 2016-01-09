@@ -48,5 +48,24 @@ With the following fields:
 
 # Using "formly" to build templates
 
-TODO
+The Aleph2 bucket builder uses the mature and well regarded AngularJS-based "Formly" framework to define, render, and control the forms that define the behavior of the cards generated from templates.
 
+The "Formly" documentation is [here](http://docs.angular-formly.com/) and probably more usefully a large set of examples is [here](http://angular-formly.com/#/)
+
+The Aleph2 builder has a number of templates added on top of the default/bootstrap ones, mostly taken from the advanced examples linked above:
+* `"multiInput"` (multi input): TODO 
+* `"repeatSection"` (repeating section): TODO
+* `"code_input"` (code editor text area): TODO
+* horizontal elements: a more compact representation of some standard elements
+   * `"horizontalInput"` (input): TODO
+   * `"horizontalTextArea"` (textarea): TODO
+   * `"horizontalCheckbox"` (checkbox): TODO
+   * `"horizontalSelect"` (select): TODO
+
+TODO note the 3 added fields
+
+TODO: mention layout
+
+# Using the template functions to validate and build JSON out of the forms
+
+TODO
