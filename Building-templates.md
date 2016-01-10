@@ -41,10 +41,10 @@ With the following fields:
 * `schema`: A list of "formly" elements that defines the types and layouts of the input. This is the most important and time consuming part of template building and is described below.
 * `form_info`: Either a raw string or HTML that is displayed in an "info" block at the bottom of the field. If raw string (doesn't start with "<") then it is inserted into `<p>` blocks. Only pure HTML (no javascript) is supported. In addition, Bootstrap can be used to format the information (eg `<a class="glyphicon/">` can be used to insert icons etc).
 * Builder functions (see below for format):
-   * `validation_function`: TODO
-   * `building_function`: TODO
-   * `post_validation_function`: TODO
-   * `post_building_function`: TODO
+   * `validation_function`: Validates whether the format (of the element but not its children) is valid. Return `true` to continue, `false` to fail out. Add error strings to the `errs` array parameter (see below) to notify the user of the problem.
+   * `building_function`: Actually modifies the object as described below. Can return an array or object to let children functions know where to write (see below).
+   * `post_validation_function`: This is called after all the element's childrens' validation/building have been called, enables the entire element tree to be validated. The return value is ignored. 
+   * `post_building_function`: Can perform final modifications to the object (after all the element's childrens' validation/building have been called)
 
 # Using "formly" to build templates
 
@@ -67,5 +67,15 @@ One of the most powerful aspects of "Formly" is its ability to use the standard 
 Aleph2 inserts 3 elements at the start of every schema: 2 "horizontalInputs" for "short name" (`_name` in the model, see below) and "summary" (`_summary` in the model, see below), which are displayed on the card; and a horizontal line to separate them from the rest of the form.
 
 # Using the template functions to validate and build JSON out of the forms
+
+All 4 methods have the same set of parameters:
+* `errs` (`[ string ]`): TODO
+* `current_card` (`{}`): TODO
+* `current_object` (`{}` or `[]`): TODO
+* `top_level_card` (`{}`): TODO
+* `top_level_object` (`{}` or `[]`): TODO
+* `hierarchy` (`[ {} ]`): TODO
+* `rows` (`[ {} ]`): TODO
+* `cols` (`[ {} ]`): TODO
 
 TODO
