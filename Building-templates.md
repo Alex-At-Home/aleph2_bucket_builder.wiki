@@ -62,7 +62,7 @@ The Aleph2 builder has a number of templates added on top of the default/bootstr
    * `"horizontalCheckbox"` (checkbox): the compact equivalent of the "checkbox" element, identical format to the standard template
    * `"horizontalSelect"` (select): the compact equivalent of the "select" element, identical format to the standard template
 
-One of the most powerful aspects of "Formly" is its ability to use the standard Bootstrap templates to group and layout elements. This is described [here](http://angular-formly.com/#/example/bootstrap-specific/advanced-layout). Note the use of the `{ "template": html-string }` to insert elements like horizontal lines (`{ "template": "<hr/>"` }) 
+One of the most powerful aspects of "Formly" is its ability to use the standard Bootstrap templates to group and layout elements. This is described [here](http://angular-formly.com/#/example/bootstrap-specific/advanced-layout). Note the use of the `{ "template": html-string }` to insert elements like horizontal lines (`{ "template": "<hr/>" }`) 
 
 Aleph2 inserts 3 elements at the start of every schema: 2 "horizontalInputs" for "short name" (`_name` in the model, see below) and "summary" (`_summary` in the model, see below), which are displayed on the card; and a horizontal line to separate them from the rest of the form.
 
