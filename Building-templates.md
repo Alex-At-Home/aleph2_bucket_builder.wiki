@@ -4,7 +4,7 @@ The bucket builder allows users to build up Aleph2 buckets (and other complex JS
 * "Power users" create templates that define:   
    * A layout of various input elements (text/code fields, dropdowns, checkboxes)
    * JS functions that describe how to build up the JSON object from the values of the forms 
-   * What template elements each template can contain (see XXX)
+   * What template elements each template can contain (see TODO)
 * Other users can build actual buckets by creating a tree-like pipeline of these elements 
 
 This section describes the first step, where "power users" create the templates. It assumes that the builder has been configured within an HTML container (See TODO for details)
@@ -69,13 +69,20 @@ Aleph2 inserts 3 elements at the start of every schema: 2 "horizontalInputs" for
 # Using the template functions to validate and build JSON out of the forms
 
 All 4 methods have the same set of parameters:
-* `errs` (`[ string ]`): TODO
+* `errs` (`[ string ]`): A list of errors that are displayed in the main UI. 
+   * By default all strings are treated as errors; if they are prefaced with `"INFO":` they are treated instead as informational (just affects the rendering in the main UI); if `"WARN:"` they are treated as warnings.
 * `current_card` (`{}`): TODO
 * `current_object` (`{}` or `[]`): TODO
 * `top_level_card` (`{}`): TODO
 * `top_level_object` (`{}` or `[]`): TODO
-* `hierarchy` (`[ {} ]`): TODO
+* `hierarchy` (`[ {} ]`): An array of cards, consisting of: the current one, the parent's, the parent's parent's etc.
 * `rows` (`[ {} ]`): TODO
 * `cols` (`[ {} ]`): TODO
+
+The format is like:
+
+```
+{ "$fn": "function(e, c_card, c_obj, t_card, t_obj, h, r, c) { /* USER CODE HERE */ }" }
+```
 
 TODO
