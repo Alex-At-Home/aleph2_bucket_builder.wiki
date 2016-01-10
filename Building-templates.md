@@ -53,20 +53,18 @@ The Aleph2 bucket builder uses the mature and well regarded AngularJS-based "For
 The "Formly" documentation is [here](http://docs.angular-formly.com/) and probably more usefully a large set of examples is [here](http://angular-formly.com/#/)
 
 The Aleph2 builder has a number of templates added on top of the default/bootstrap ones, mostly taken from the advanced examples linked above:
-* `"multiInput"` (multi input): TODO 
-* `"repeatSection"` (repeating section): TODO
-* `"code_input"` (code editor text area): TODO
-* horizontal elements: a more compact representation of some standard elements
-   * `"horizontalInput"` (input): TODO
-   * `"horizontalTextArea"` (textarea): TODO
-   * `"horizontalCheckbox"` (checkbox): TODO
-   * `"horizontalSelect"` (select): TODO
+* `"multiInput"` (multi input): Allows users to repeat individual fields, with the (string) results going into in an array in the formly model, see below. Based on [this example](http://angular-formly.com/#/example/other/multi-input), has an identical format.
+* `"repeatSection"` (repeating section): Allows users to repeat entire sections, with the (string) results going into in an array in the formly model, see below. Based on [this example](http://angular-formly.com/#/example/advanced/repeating-section), has an identical format. 
+* `"code_input"` (code editor text area): Like the textarea element, but uses the code mirror element (documented [here](https://codemirror.net/)) to format the text as code in one of a number of languages (default, "javascript" (also JSON), "r", "python", "xml", "lua", "yaml", "properties"). The format is the same as textarea, except that `"templateOptions"` as an additional field, `{ ..., "codemirror": {...} }` which is the Code Mirror config object documented above.
+* horizontal elements: a more compact representation of some standard elements, based on the examples [here](http://angular-formly.com/#/example/bootstrap-specific/bootstrap-horizontal) (actually rewritten from scratch for various implementation reasons)
+   * `"horizontalInput"` (input): the compact equivalent of the "input" element, identical format to the standard template
+   * `"horizontalTextArea"` (textarea): the compact equivalent of the "textarea" element, identical format to the standard template
+   * `"horizontalCheckbox"` (checkbox): the compact equivalent of the "checkbox" element, identical format to the standard template
+   * `"horizontalSelect"` (select): the compact equivalent of the "select" element, identical format to the standard template
 
 One of the most powerful aspects of "Formly" is its ability to use the standard Bootstrap templates to group and layout elements. This is described [here](http://angular-formly.com/#/example/bootstrap-specific/advanced-layout). Note the use of the `{ "template": html-string }` to insert elements like horizontal lines (`{ "template": "<hr/>"` }) 
 
 Aleph2 inserts 3 elements at the start of every schema: 2 "horizontalInputs" for "short name" (`_name` in the model, see below) and "summary" (`_summary` in the model, see below), which are displayed on the card; and a horizontal line to separate them from the rest of the form.
-
-TODO format of advanced elements.
 
 # Using the template functions to validate and build JSON out of the forms
 
