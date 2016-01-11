@@ -4,3 +4,4 @@ Contents
 * Overview
 * [Building templates](https://github.com/Alex-Ikanow/aleph2_bucket_builder/wiki/Building-templates)
 * Deployment documentation
+   * Deploying to a V1 cluster
