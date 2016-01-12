@@ -32,7 +32,7 @@ To open the UI The idea is:
 
 Then when closing the window, the global output variables (see below) should be read from the "iframe" window, JSON-ified and copied across/over the original source, and the UI made invisible.
 
-This is show in this real-life example:
+This is shown in this real-life example:
 
 ```
 function showBucketBuilder() 
