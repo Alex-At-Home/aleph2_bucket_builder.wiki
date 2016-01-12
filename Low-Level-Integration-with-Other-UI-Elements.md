@@ -147,14 +147,6 @@ function hideBucketBuilder()
 	try {
 		//Grab iframe for flowbuilder
 		fbWindow = document.getElementById('bucketbuilderInfinitIframe').contentWindow; 
-
-		/* SHOULD PORT THIS OVER TO BB
-				var errors = fbWindow.fbDataFlowObj.graphErrors;
-				if(errors !== ""){
-					if (!window.confirm("The following errors have been found:\n\n"+errors+"\n\n Do you wish to return to editor anyways? Flow source will not be saved.")) { 
-						  return
-					}
-				}else */
 		{
 			//alert("No flow errors found");
 
