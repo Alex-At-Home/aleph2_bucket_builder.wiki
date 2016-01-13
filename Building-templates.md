@@ -20,6 +20,7 @@ Each template object has the following format:
 
    "key": string,
    "filters": [ string ],
+   "child_filters": [ string ],
    "expandable": boolean,
 
    "schema": [ {} ],
@@ -36,7 +37,11 @@ With the following fields:
 * `display_name`: The name of the template: displayed in the template list, and the default name given to elements of this type.
 * `categories`: TODO
 * `key`: Cards can be nested hierarchically within other cards, like folders/directories. The `key` field is the equivalent of the folder name, so for example if you have a `{ key: "B" }` card inside a `{ key: "A" }` card, then the "path" would be `"A/B"`. This is then compared against the `filters` field as described below to decide which templates to show. 
-* `filters`: A list of paths (currently globs/wilcards _not_ supported) that is compared against the path derived from the nested cards' keys. It has to exactly match, eg `{ "filters": [ "A/B", "A/C" ] }` will match `"A/B"` and `"A/C"` but not `"A"` or `"A/B/C"` or `"A/C/X"`   
+* `filters`: A list of paths (* and ** wildcards supported) that is compared against the path derived from the nested cards' keys. It has to exactly match, eg `{ "filters": [ "A/B", "A/C" ] }` will match `"A/B"` and `"A/C"` but not `"A"` or `"A/B/C"` or `"A/C/X"`   
+   * Wildcards: `"A/*/C"` will match `"A/x/C"` but not `"A/x/y/C"`; `"A/**/C"` will match any number of paths in the middle
+   * (If `filters` is left blank, then it will appear in all contexts unless excluded by `child_filters`, see below)
+* `child_filters`: An optional list of strings that determines which child `key` fields are supported (in addition to the `filters` field)
+   * eg if there are 3 templates matching the parent's `filters`, with keys `"input"`, `"processing"`, `"output"`, then setting `{ "child_filters": [ "input", "output" ] {` will exclude the `"processing"` elements
 * `expandable`: `true` if elements of this type can contain nested elements (according to the `categories`/`filters` rules described above; if `false` then the hierarchy ends at this element. 
 * `schema`: A list of "formly" elements that defines the types and layouts of the input. This is the most important and time consuming part of template building and is described below.
 * `form_info`: Either a raw string or HTML that is displayed in an "info" block at the bottom of the field. If raw string (doesn't start with "<") then it is inserted into `<p>` blocks. Only pure HTML (no javascript) is supported. In addition, Bootstrap can be used to format the information (eg `<a class="glyphicon/">` can be used to insert icons etc).
