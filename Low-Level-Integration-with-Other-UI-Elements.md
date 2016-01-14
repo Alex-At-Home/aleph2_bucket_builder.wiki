@@ -33,8 +33,8 @@ To open the UI The idea is:
 Then when closing the window, the global output variables (see below) should be read from the "iframe" window, JSON-ified and copied across/over the original source, and the UI made invisible.
 
 This is shown in this real-life example, note:
-* checkFormat checks that the JSON is not malformed before doing anything - it should be replaced by your own method if needed
-* sourceJsonEditor is a codemirror `<div>` containing the source/bucket JSON
+* `checkFormat` checks that the JSON is not malformed before doing anything - it should be replaced by your own method if needed
+* `sourceJsonEditor` is a [CodeMirror](https://codemirror.net/) `<div>` containing the source/bucket JSON
 
 ```
 function showBucketBuilder() 
