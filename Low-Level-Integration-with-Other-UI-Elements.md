@@ -101,6 +101,7 @@ function showBucketBuilder()
 					}
 				}
 			}
+			else if (null != input.templates) return input.templates; //(raw JSON case)
 			return output;
 		}
 
