@@ -148,6 +148,7 @@ function hideBucketBuilder()
 			var srcObj  = JSON.parse(fbWindow.aleph2_json_builder__generated_output_str);
 			var flowObj = JSON.parse(fbWindow.aleph2_json_builder__config_output_str);
 
+                        flowObj.start_pos = fbWindow.aleph2_json_builder__output_start_pos;
 			srcObj.templateProcessingFlow = flowObj;
 
 			// Copy fields into original src
